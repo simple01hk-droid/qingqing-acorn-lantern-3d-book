@@ -433,13 +433,13 @@
 
       .branch-panel {
         position: fixed;
-        bottom: clamp(18px, 3.6vh, 42px);
+        bottom: clamp(10px, 1.8vh, 18px);
         left: 50%;
         z-index: 6;
-        width: min(940px, calc(100vw - 32px));
-        padding: 18px 22px 20px;
+        width: min(780px, calc(100vw - 28px));
+        padding: 11px 16px 12px;
         border: 1px solid rgba(255, 221, 155, 0.36);
-        border-radius: 28px;
+        border-radius: 22px;
         background:
           radial-gradient(circle at 50% 0%, rgba(154, 91, 38, 0.3), transparent 58%),
           rgba(16, 12, 9, 0.88);
@@ -475,47 +475,43 @@
 
       .branch-header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 12px;
       }
 
       .branch-kicker {
-        margin: 0 0 5px;
-        color: rgba(242, 198, 118, 0.82);
-        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-        font-size: 11px;
-        letter-spacing: 0.14em;
+        display: none;
       }
 
       .branch-question {
         margin: 0;
         color: #fff0ca;
-        font-size: 22px;
+        font-size: 15px;
         font-weight: 600;
-        line-height: 1.38;
-        letter-spacing: 0.05em;
+        line-height: 1.35;
+        letter-spacing: 0.04em;
       }
 
       .branch-replay-bar {
         display: flex;
         flex: 0 0 auto;
-        gap: 8px;
+        gap: 6px;
       }
 
       .mini-action {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        height: 40px;
-        padding: 0 14px;
+        gap: 5px;
+        height: 32px;
+        padding: 0 11px;
         border: 1px solid rgba(255, 221, 155, 0.3);
         border-radius: 999px;
         background: rgba(44, 27, 13, 0.62);
         color: rgba(255, 236, 196, 0.88);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         white-space: nowrap;
         cursor: pointer;
         transition:
@@ -535,19 +531,19 @@
       .branch-choices {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 14px;
+        gap: 10px;
+        margin-top: 9px;
       }
 
       .branch-button {
         display: grid;
-        min-height: 88px;
+        min-height: 52px;
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
-        gap: 12px;
-        padding: 12px 14px 12px 13px;
+        gap: 10px;
+        padding: 8px 12px;
         border: 1px solid rgba(255, 220, 153, 0.3);
-        border-radius: 20px;
+        border-radius: 14px;
         background:
           linear-gradient(135deg, rgba(126, 78, 36, 0.56), rgba(38, 23, 13, 0.88));
         color: #fff0ca;
@@ -578,15 +574,15 @@
 
       .branch-letter {
         display: grid;
-        width: 40px;
-        height: 40px;
+        width: 30px;
+        height: 30px;
         place-items: center;
         border: 1px solid rgba(255, 224, 165, 0.4);
         border-radius: 50%;
         background: rgba(255, 221, 151, 0.1);
         color: #ffe3a8;
         font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-        font-size: 16px;
+        font-size: 13px;
         font-weight: 700;
       }
 
@@ -594,12 +590,12 @@
         display: flex;
         min-width: 0;
         flex-direction: column;
-        gap: 4px;
+        gap: 2px;
       }
 
       .branch-copy strong {
         overflow: hidden;
-        font-size: 19px;
+        font-size: 15px;
         font-weight: 600;
         letter-spacing: 0.04em;
         text-overflow: ellipsis;
@@ -610,16 +606,16 @@
         display: -webkit-box;
         overflow: hidden;
         color: rgba(245, 223, 182, 0.72);
-        font-size: 12px;
-        line-height: 1.4;
-        letter-spacing: 0.03em;
-        -webkit-line-clamp: 2;
+        font-size: 11px;
+        line-height: 1.35;
+        letter-spacing: 0.02em;
+        -webkit-line-clamp: 1;
         -webkit-box-orient: vertical;
       }
 
       .branch-arrow {
         color: rgba(255, 225, 167, 0.82);
-        font-size: 20px;
+        font-size: 16px;
       }
 
       .cursor-orbit {
@@ -1166,15 +1162,15 @@
       const W = Math.max(1, window.innerWidth);
       const H = Math.max(1, window.innerHeight);
       const aspect = W / H;
-      const BOOK_W = 2.1;
-      const BOOK_H = 2.8;
+      const BOOK_W = 2.15;
+      const BOOK_H = 2.50;
       const SPREAD_W = BOOK_W * 2;
       const PAGE_W = BOOK_W;
       const PAGE_H = BOOK_H;
       const PAPER_W = PAGE_W - 0.06;
       const PAPER_H = PAGE_H - 0.1;
-      // Preserve exact 16:9 aspect ratio for 1280x720 storybook videos inside the 4.2 x 2.8 open spread
-      const FILM_WIDTH = SPREAD_W - 0.28;
+      // Near full-bleed 16:9 video spread inside the 4.30 x 2.50 open book
+      const FILM_WIDTH = SPREAD_W - 0.16;
       const FILM_HEIGHT = FILM_WIDTH / (16 / 9);
 
       function getBaseCameraZ(ratio) {
@@ -1782,7 +1778,7 @@
         const ctx = mask.getContext("2d");
         ctx.fillStyle = "#fff";
         ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, 22);
+        ctx.roundRect(0, 0, size, size, 8);
         ctx.fill();
         return canvasTexture(mask, { color: false });
       }
@@ -2714,6 +2710,7 @@
 
       let previousTime = performance.now();
       let elapsed = 0;
+      let branchLift = 0;
 
       function animate(now) {
         requestAnimationFrame(animate);
@@ -2743,6 +2740,7 @@
 
         dragYaw += (targetYaw - dragYaw) * (1 - Math.exp(-delta * 7));
         dragPitch += (targetPitch - dragPitch) * (1 - Math.exp(-delta * 7));
+        branchLift += ((branchReady ? 0.22 : 0.04) - branchLift) * (1 - Math.exp(-delta * 6));
 
         const door = easeOpenCover(openProgress);
         const openingBurst = Math.sin(Math.PI * openProgress);
@@ -2757,6 +2755,7 @@
         book.position.y =
           -0.08 +
           0.075 * easeOutCubic(openProgress) +
+          branchLift * readingSteady +
           Math.sin(elapsed * 0.55) * 0.008 * ambientWeight;
         book.position.z = 0.08 * openingBurst;
         book.scale.setScalar(0.94 + 0.06 * door);
