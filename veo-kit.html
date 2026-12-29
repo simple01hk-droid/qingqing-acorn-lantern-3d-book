@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《晴晴的橡果小燈籠》Veo 動畫製作工作台</title>
+  <style>
+    :root {
+      --bg-deep: #141923;
+      --bg-panel: #1d2433;
+      --bg-card: #232c3f;
+      --bg-code: #171d2a;
+      --border: rgba(246, 208, 134, 0.22);
+      --border-strong: rgba(246, 208, 134, 0.5);
+      --amber: #f5b958;
+      --amber-soft: #fde2a7;
+      --amber-glow: rgba(245, 185, 88, 0.2);
+      --teal: #58a6a6;
+      --green: #58c98a;
+      --text-main: #f7f1e6;
+      --text-muted: #b8c0cf;
+      --text-dim: #8b95a8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 185, 88, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(88, 166, 166, 0.12), transparent 40%),
+        linear-gradient(180deg, #10151f 0%, #141923 45%, #121721 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(35, 44, 63, 0.96), rgba(24, 31, 46, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow), 0 0 40px rgba(245, 185, 88, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-left {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber-soft);
+      background: rgba(245, 185, 88, 0.14);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.25;
+      color: #fff8ec;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f6c468, #df9936);
+      color: #1f1407;
+      box-shadow: 0 6px 20px rgba(245, 185, 88, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ffd17d, #eba644);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--amber-soft);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .btn-copy-en {
+      background: rgba(245, 185, 88, 0.18);
+      color: #ffe8b8;
+      border-color: rgba(245, 185, 88, 0.45);
+      flex: 1 1 200px;
+    }
+    .btn-copy-en:hover {
+      background: rgba(245, 185, 88, 0.28);
+    }
+
+    .btn-copy-zh {
+      background: rgba(88, 166, 166, 0.15);
+      color: #b7ecec;
+      border-color: rgba(88, 166, 166, 0.4);
+    }
+    .btn-copy-zh:hover {
+      background: rgba(88, 166, 166, 0.26);
+    }
+
+    .btn-done {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.14);
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+    .btn-done.is-done {
+      background: rgba(88, 201, 138, 0.18);
+      color: #9ff0c1;
+      border-color: rgba(88, 201, 138, 0.5);
+    }
+
+    .guide {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .guide-card {
+      background: rgba(29, 36, 51, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .guide-step {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .guide-card a {
+      color: var(--amber-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .toolbar {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(23, 29, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+    .tab.active {
+      background: rgba(245, 185, 88, 0.22);
+      border-color: var(--amber);
+      color: #fff6e4;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-soft);
+    }
+
+    .progress-bar {
+      width: 120px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header.hero {
+        padding: 20px;
+      }
+      .toolbar {
+        position: static;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .card.is-done {
+      border-color: rgba(88, 201, 138, 0.55);
+    }
+    .card.is-done .thumb-wrap::after {
+      content: "✓ 已標記完成";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(21, 90, 52, 0.92);
+      color: #c2fadd;
+      border: 1px solid rgba(88, 201, 138, 0.65);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d1118;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .order-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(16, 21, 31, 0.85);
+      border: 1px solid var(--border-strong);
+      color: var(--amber-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b7ecec;
+      background: rgba(88, 166, 166, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .filename-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .narration {
+      margin: 0;
+      font-size: 15px;
+      color: #fff6e6;
+      background: rgba(245, 185, 88, 0.08);
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .prompt-box {
+      background: var(--bg-code);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .prompt-box strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .prompt-zh {
+      color: #c5cedd;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .dl-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-soft);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dl-link:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 26, 38, 0.96);
+      border: 1px solid var(--amber);
+      color: #fff6e4;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .email-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #ffe8b8;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">✦ 方案 B · 零額外 API 費用 · Veo 專用</div>
+        <h1>《晴晴的橡果小燈籠》Veo 動畫製作工作台</h1>
+        <p class="subtitle">全部 14 張高清分鏡原圖已逐鏡校準角色左右站位與動作指令。生成 MP4 後無需改檔名，交回 Antigravity 即自動視覺辨識、配音、壓字幕、混 BGM 並更新 3D 繪本。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./keyframes-pack.zip" download="keyframes-pack.zip">⬇ 一鍵下載全部 14 張高清分鏡圖 (.zip)</a>
+        <a class="btn btn-secondary" href="./index.html">📖 3D 互動繪本預覽</a>
+      </div>
+    </header>
+
+    <section class="guide" aria-label="三步操作教學">
+      <div class="guide-card">
+        <div class="guide-step">STEP 1 · 生成真角色動畫</div>
+        <p>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 網頁版（影片 / Veo）</a> 或 <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow</a>，上傳對應分鏡圖，點下方「複製英文 Prompt」貼上（比例選 <strong>16:9</strong>）。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">STEP 2 · 無需改檔名下載</div>
+        <p>下載生成的 MP4 即可，<strong>不用手動改檔名</strong>——系統會自動比對每條片的首幀畫面配對鏡頭。可先只做「主線 5 鏡」測試效果，滿意再做其餘 9 鏡。</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">STEP 3 · 傳回自動合成</div>
+        <p>將 MP4 <strong>直接拖入 Antigravity 對話框</strong>，或放進 Google Drive 資料夾（右鍵「共用」→ 一般存取權改「<strong>知道連結的任何人</strong>」，或加 <span class="email-pill">simple01.hk@gmail.com</span>）貼連結給我。</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">全部 (14)</button>
+        <button class="tab" data-filter="story-film">主線故事 (5)</button>
+        <button class="tab" data-filter="branch-a">分支 A (3)</button>
+        <button class="tab" data-filter="branch-b">分支 B (3)</button>
+        <button class="tab" data-filter="branch-c">分支 C (3)</button>
+      </div>
+      <div class="progress-wrap">
+        <span id="progressText">已完成 0 / 14 鏡</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <main class="grid" id="shotGrid"></main>
+  </div>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <script>
+    const SHOTS = [
+      {
+        order: 1,
+        shot_id: "SHOT-001",
+        video_key: "story-film",
+        section_title: "主線故事：林間的橡果暖光",
+        filename: "main_01_dusk_path.png",
+        download_name: "01_SHOT-001_main_01.png",
+        narration_zh: "夕陽慢慢躲進樹林後面，晴晴提著發亮的橡果小燈籠，和外婆一起散步回家。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. On the right, the little girl in the cream knitted beret and terracotta-red capelet walks cheerfully along the mossy autumn forest trail, gently swinging her glowing amber acorn lantern forward with each step as her capelet sways softly. On the left, the silver-haired grandmother holding the willow basket strolls warmly forward a couple of steps while smiling kindly at the girl. Golden autumn leaves drift slowly in the twilight breeze. Smooth natural character movement, gentle steady camera, no text, no morphing.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌與繪本筆觸一致。畫面右側戴米白針織貝雷帽、穿紅披肩的小女孩開心地沿著秋日森林小路往前走，手裡發光的橡果小燈籠隨著步伐輕輕擺動；左側提著藤籃的白髮外婆微笑著溫柔向前漫步，秋葉在微風中緩緩飄落。動作自然流暢，不要出現任何文字。"
+      },
+      {
+        order: 2,
+        shot_id: "SHOT-002",
+        video_key: "story-film",
+        section_title: "主線故事：林間的橡果暖光",
+        filename: "main_02_rustling_bush.png",
+        download_name: "02_SHOT-002_main_02.png",
+        narration_zh: "沙沙、沙沙，路邊的蕨草叢忽然輕輕晃動，一雙亮晶晶的小眼睛正偷偷張望。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. On the left beneath the mossy oak roots, the fern leaves rustle and sway as the plump baby hedgehog in a green knitted scarf blinks its shiny dark eyes, twitches its tiny pink nose, and timidly shifts half a step forward. On the right, the little girl in the cream beret and red capelet leans forward curiously with a gentle delighted smile, holding her glowing golden acorn lantern steady to cast warm light toward the bush. Smooth expressive character acting, subtle static shot, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。左側樹根下的蕨草叢輕輕晃動，圍著綠圍巾的小刺蝟眨著亮晶晶的黑眼睛、動動粉紅小鼻子，害羞地微微探出半步；右側的小女孩好奇又溫柔地俯身向前，舉著發光的橡果小燈籠照向草叢。動作生動自然，無文字。"
+      },
+      {
+        order: 3,
+        shot_id: "SHOT-003",
+        video_key: "story-film",
+        section_title: "主線故事：林間的橡果暖光",
+        filename: "main_03_shy_hedgehog.png",
+        download_name: "03_SHOT-003_main_03.png",
+        narration_zh: "原來是迷路的小刺蝟栗子！晴晴輕輕蹲下來，把暖暖的燈籠光分給發抖的牠。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Crouching on the right, the little girl in the cream beret and red capelet lowers her glowing amber acorn lantern closer to the mossy ground, tilts her head with a warm comforting smile, and blinks gently. On the left, the shy baby hedgehog in the green leaf scarf stops shivering, wiggles its little nose, and toddles two small steps closer into the warm golden pool of lantern light. Tiny firefly motes drift softly in the twilight forest. Smooth natural movement, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。右側蹲著的小女孩溫柔地把發光的橡果小燈籠放低一點，歪頭微笑眨眼；左側圍綠圍巾的小刺蝟不再發抖，動動小鼻子，邁開小短腿往前走兩步靠近溫暖的燈光圈。林間微光輕飄，動作自然流暢，無文字。"
+      },
+      {
+        order: 4,
+        shot_id: "SHOT-004",
+        video_key: "story-film",
+        section_title: "主線故事：林間的橡果暖光",
+        filename: "main_04_grandma_arrives.png",
+        download_name: "04_SHOT-004_main_04.png",
+        narration_zh: "外婆也笑著蹲在旁邊，輕聲說：「別怕，小栗子，我們的燈籠光夠亮，可以一起陪你喔。」",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Kneeling on the right, the silver-haired grandmother smiles warmly, nods reassuringly, and speaks gently while affectionately patting the crouching little girl's shoulder. The little girl looks between her grandmother and the hedgehog with a bright smile while holding the glowing acorn lantern steady. On the left, the baby hedgehog in the green scarf perks up happily, lifts its head, and taps its little front paws joyfully on the moss. Warm cozy atmosphere, smooth character acting, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。右側跪坐的白髮外婆慈祥地點頭微笑、輕拍蹲著的小女孩肩膀溫柔說話；小女孩提著發光橡果燈籠開心地轉頭看看小刺蝟；左側的小刺蝟開心地抬起頭，小前爪在青苔上輕輕踏步。溫馨自然，無文字。"
+      },
+      {
+        order: 5,
+        shot_id: "SHOT-005",
+        video_key: "story-film",
+        section_title: "主線故事：林間的橡果暖光",
+        filename: "main_05_crossroads_choice.png",
+        download_name: "05_SHOT-005_main_05.png",
+        narration_zh: "前面出現了三條閃閃發光的小路，你覺得晴晴應該先帶小刺蝟栗子去哪裡呢？",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Standing together on the left at the woodland crossroads, the little girl lifts her glowing amber acorn lantern slightly higher and turns her head curiously toward the three paths on the right, while the baby hedgehog beside her boots looks around eagerly and the grandmother smiles calmly behind them. On the right, golden fireflies dance over the wooden bridge and clear rippling stream, and soft white smoke curls up from the cozy lit cottage chimney under twinkling stars. Gentle calm pacing, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。左側站在森林岔路口的小女孩把發光的橡果燈籠稍微舉高，好奇地望向右方的小路，腳邊的小刺蝟抬頭張望，外婆在旁微笑；右側木橋上的螢火蟲飛舞、溪水泛起漣漪，遠處亮燈小屋煙囪冒出裊裊白煙。無文字。"
+      },
+      {
+        order: 6,
+        shot_id: "SHOT-A01",
+        video_key: "branch-a",
+        section_title: "故事 A：穿過螢火蟲小木橋",
+        filename: "branch_a_01_bridge.png",
+        download_name: "06_SHOT-A01_branch_a_01.png",
+        narration_zh: "晴晴提著橡果小燈籠踏上小木橋，點點螢火蟲像小星星一樣飛起來帶路。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. The little girl in the cream beret and red capelet walks carefully forward off the curved wooden footbridge holding her glowing amber acorn lantern low to light the path, while the baby hedgehog in the green scarf trots happily along right beside her boots. On the left end of the wooden bridge, the grandmother walks calmly forward carrying her willow basket. Glowing golden fireflies flutter upward around the bridge railings and clear flowing brook water ripples softly below. Smooth natural walking motion, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。右側小女孩提著發光橡果燈籠小心走下小木橋，小刺蝟緊跟在她靴子旁邊開心小跑；左側橋頭的外婆提著藤籃穩步走上木橋。橋邊螢火蟲飛舞，橋下溪水輕輕流動，走路步態自然，無文字。"
+      },
+      {
+        order: 7,
+        shot_id: "SHOT-A02",
+        video_key: "branch-a",
+        section_title: "故事 A：穿過螢火蟲小木橋",
+        filename: "branch_a_02_oak_door.png",
+        download_name: "07_SHOT-A02_branch_a_02.png",
+        narration_zh: "穿過小橋，一棵大橡樹下亮起了圓圓的小木門，小栗子高興得豎起耳朵跑向前！",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. On the right, the plump baby hedgehog in the green leaf scarf scurries excitedly up the mossy stone steps right up to the tiny round glowing wooden door in the ancient oak tree trunk, bouncing happily with ears perked up. On the left, the little girl walks a step closer shining her glowing acorn lantern warmly toward the doorway while smiling with joy, and the grandmother behind her beams fondly. Twinkling fireflies float gently around the oak roots. Smooth expressive movement, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。右側的小刺蝟豎起耳朵、興奮地邁著小腿跑上石階，奔向大橡樹根部發光的圓形小木門；左側的小女孩往前走一步，舉著橡果燈籠開心地照亮門口，身旁的外婆慈祥微笑。動作生動流暢，無文字。"
+      },
+      {
+        order: 8,
+        shot_id: "SHOT-A03",
+        video_key: "branch-a",
+        section_title: "故事 A：穿過螢火蟲小木橋",
+        filename: "branch_a_03_home_reunion.png",
+        download_name: "08_SHOT-A03_branch_a_03.png",
+        narration_zh: "刺蝟媽媽緊緊抱住回到家的小栗子，橡果小燈籠的光，也在秋夜裡變得更暖了。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. On the right inside the warm golden-lit round hollow doorway of the giant oak tree, a gentle larger mother hedgehog steps warmly forward from inside to nuzzle and cuddle the happy baby hedgehog. On the left, the silver-haired grandmother waves her hand goodbye affectionately while the little girl holds up her glowing golden acorn lantern, smiling and nodding happily at the cozy reunion. Golden fireflies drift peacefully into the twilight sky. Smooth heartwarming motion, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。右側大橡樹溫暖發光的樹洞門口裡，刺蝟媽媽溫柔地走出來親暱依偎抱住小刺蝟；左側的外婆揮手道別，小女孩高舉發光的橡果燈籠開心地微笑點頭，金色螢火蟲緩緩升空。溫馨感人，無文字。"
+      },
+      {
+        order: 9,
+        shot_id: "SHOT-B01",
+        video_key: "branch-b",
+        section_title: "故事 B：外婆的暖暖茶屋",
+        filename: "branch_b_01_cottage_path.png",
+        download_name: "09_SHOT-B01_branch_b_01.png",
+        narration_zh: "沿著鵝卵石小路往前走，外婆的小木屋亮著橘黃色窗燈，煙囪冒出暖暖的白煙。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. The little girl in the cream beret and fluttering red capelet skips cheerfully rightward along the illuminated stone garden path toward the cozy glowing timber cottage, swinging her warm amber acorn lantern. Behind her, the baby hedgehog trots briskly along the cobblestones to keep up, and the grandmother walks steadily behind carrying her basket. Pale wisps of chimney smoke curl gently into the starry night sky and warm light glows from the cottage windows. Smooth natural walking cycle, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。小女孩提著發光橡果燈籠、紅披肩隨風輕揚，開心地沿著石板小路往右方亮著橘黃窗燈的小木屋輕快走去；小刺蝟在後面小跑跟上，外婆提著籃子微笑跟隨，屋頂煙囪白煙裊裊升起。步態自然流暢，無文字。"
+      },
+      {
+        order: 10,
+        shot_id: "SHOT-B02",
+        video_key: "branch-b",
+        section_title: "故事 B：外婆的暖暖茶屋",
+        filename: "branch_b_02_warm_tea.png",
+        download_name: "10_SHOT-B02_branch_b_02.png",
+        narration_zh: "外婆倒了一杯香甜的熱蘋果茶，小栗子捧著橡果小杯子，雙手馬上暖呼呼的。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Inside the warm wooden cottage parlor, the baby hedgehog on the braided rug happily nibbles its cookie and leans toward the steaming cup of warm apple tea as delicate wisps of white steam curl upward. On the left, the kneeling little girl rests her hands gently on the lantern, smiling brightly and nodding with delight. On the right, the grandmother seated in the armchair smiles tenderly and gently strokes near the hedgehog. Cozy warm lantern light, smooth natural movement, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。溫暖木屋內，地毯上的小刺蝟開心地小口吃著餅乾、靠近冒著熱氣的蘋果茶杯；左側跪坐的小女孩扶著燈籠開心地微笑點頭；右側坐在扶手椅上的外婆慈祥微笑、溫柔地伸手安撫小刺蝟。熱氣裊裊，無文字。"
+      },
+      {
+        order: 11,
+        shot_id: "SHOT-B03",
+        video_key: "branch-b",
+        section_title: "故事 B：外婆的暖暖茶屋",
+        filename: "branch_b_03_cozy_window.png",
+        download_name: "11_SHOT-B03_branch_b_03.png",
+        narration_zh: "蓋上毛茸茸的小毯子，聽著屋裡的茶香和笑聲，小栗子終於安心地露出甜甜的微笑。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. By the cozy cottage window, the baby hedgehog tucked under the checkered patchwork blanket breathes slowly and peacefully in its sleep with a tiny contented smile. Leaning on the cushioned bench on the left, the little girl rests her cheeks in her hands, blinking slowly and smiling fondly at the sleeping hedgehog. In the warm background on the far left, the grandmother rocks gently in her wooden rocking chair while knitting beside a softly flickering fireplace, as stars twinkle outside the window. Calm lullaby pacing, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。窗邊蓋著格子小被子的小刺蝟閉著眼睛安穩呼吸甜睡；左側趴在軟墊上的小女孩雙手托腮，溫柔眨眼微笑看著牠；左後方壁爐火光輕閃，外婆坐在搖椅上輕輕搖晃織毛線，窗外星光閃爍。寧靜溫馨，無文字。"
+      },
+      {
+        order: 12,
+        shot_id: "SHOT-C01",
+        video_key: "branch-c",
+        section_title: "故事 C：星光小山坡的願望",
+        filename: "branch_c_01_hill_climb.png",
+        download_name: "12_SHOT-C01_branch_c_01.png",
+        narration_zh: "他們一步一步走上星光小山坡，晚風輕輕吹過，蒲公英帶著微光飄向天空。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Under a deep starry night sky, the little girl runs joyfully rightward up the grassy meadow slope lifting her glowing golden acorn lantern high as her red scarf and cape flutter in the breeze, with the baby hedgehog scampering eagerly right behind her heels. Ahead on the right, the grandmother pauses on the hillside and turns toward them with a loving encouraging smile as white dandelion seeds and golden fireflies drift across the swaying grass. Smooth lively motion, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。滿天星空下，小女孩高舉發光的橡果小燈籠、披肩隨晚風飛揚，開心地往右跑上青草山坡，小刺蝟緊跟在後努力小跑；右前方的外婆回頭慈祥微笑等候，草坡上的蒲公英絨毛隨風飄起。動作流暢充滿活力，無文字。"
+      },
+      {
+        order: 13,
+        shot_id: "SHOT-C02",
+        video_key: "branch-c",
+        section_title: "故事 C：星光小山坡的願望",
+        filename: "branch_c_02_lantern_stars.png",
+        download_name: "13_SHOT-C02_branch_c_02.png",
+        narration_zh: "晴晴把橡果小燈籠高高舉起，滿天星星彷彿聽見了呼喚，一起照亮山谷裡回家的路！",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Sitting on the grassy hilltop on the left, the little girl raises her glowing amber acorn lantern slightly higher toward the night sky as her cape sways gently in the evening breeze, while the baby hedgehog beside her tilts its head up in wonder. Across the vast night sky on the right, the golden ribbon of stars shimmers and sparkles magically, sending a soft wave of warm twinkling lights pulsing down along the winding valley road below. Magical serene movement, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。左側坐在山頂草地上的小女孩把發光的橡果小燈籠高高舉向夜空，披肩在微風中輕擺，身旁的小刺蝟仰起頭讚嘆凝望；右側夜空中的金色星河閃耀流動，山谷裡蜿蜒小路的燈火隨之溫暖閃亮。夢幻流暢，無文字。"
+      },
+      {
+        order: 14,
+        shot_id: "SHOT-C03",
+        video_key: "branch-c",
+        section_title: "故事 C：星光小山坡的願望",
+        filename: "branch_c_03_starlight_hug.png",
+        download_name: "14_SHOT-C03_branch_c_03.png",
+        narration_zh: "原來只要有人提著光陪在身邊，黑夜就一點也不可怕，而是一條閃閃發亮的星光路。",
+        veo_prompt_en: "2D hand-painted wool-felt gouache children's picture-book animation. Keep exact character appearance and warm storybook illustration texture. Sitting together on the checkered blanket atop the starlit hill, the grandmother pulls the little girl into a gentle warm side-hug and sways softly, while the little girl leans affectionately against her grandmother's shoulder with a peaceful happy smile. On the right edge of the blanket, the baby hedgehog curls snugly beside the softly glowing acorn lantern, blinking sleepily as tiny stars and distant valley lights twinkle across the night sky. Heartwarming peaceful finale, no text.",
+        veo_prompt_zh: "2D 手繪羊毛氈水彩兒童繪本動畫，保持角色外貌一致。星光山頂的格子野餐墊上，外婆溫柔地摟著小女孩的肩膀輕輕搖晃，小女孩幸福地依偎在外婆身旁微笑；右側野餐墊邊的小刺蝟蜷縮在發光的橡果燈籠旁安心眨眼，遠方山谷萬家燈火與滿天星斗溫柔閃爍。無文字。"
+      }
+    ];
+
+    const STORAGE_KEY = "qingqing_veo_done_v1";
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) doneSet = new Set(saved);
+    } catch (_) {}
+
+    let activeFilter = "all";
+
+    const gridEl = document.getElementById("shotGrid");
+    const toastEl = document.getElementById("toast");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`✓ 已複製 ${label}`);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`✓ 已複製 ${label}`);
+      }
+    }
+
+    function saveDone() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      } catch (_) {}
+    }
+
+    function updateProgress() {
+      const n = doneSet.size;
+      progressTextEl.textContent = `已完成 ${n} / ${SHOTS.length} 鏡`;
+      progressFillEl.style.width = `${(n / SHOTS.length) * 100}%`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render() {
+      const filtered = activeFilter === "all"
+        ? SHOTS
+        : SHOTS.filter((s) => s.video_key === activeFilter);
+
+      gridEl.innerHTML = filtered.map((s) => {
+        const isDone = doneSet.has(s.shot_id);
+        const orderStr = String(s.order).padStart(2, "0");
+        return `
+          <article class="card ${isDone ? "is-done" : ""}" data-id="${s.shot_id}">
+            <div class="thumb-wrap">
+              <img src="./keyframes/${encodeURIComponent(s.filename)}" alt="${escapeHtml(s.shot_id)}" loading="lazy" />
+              <div class="order-badge">#${orderStr} · ${escapeHtml(s.shot_id)}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="section-tag">${escapeHtml(s.section_title)}</span>
+                <span class="filename-note">${escapeHtml(s.download_name)}</span>
+              </div>
+              <p class="narration">${escapeHtml(s.narration_zh)}</p>
+              <div class="prompt-box">
+                <strong>EN PROMPT（推薦貼入 Veo）</strong>
+                <div>${escapeHtml(s.veo_prompt_en)}</div>
+                <div class="prompt-zh">
+                  <strong>中文參考</strong>
+                  <div>${escapeHtml(s.veo_prompt_zh)}</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-copy-en" data-copy="en" data-id="${s.shot_id}">📋 複製英文 Veo 指令（推薦）</button>
+                <button class="btn btn-copy-zh" data-copy="zh" data-id="${s.shot_id}">📋 複製中文 Veo 指令</button>
+              </div>
+              <div class="card-footer-row">
+                <a class="dl-link" href="./keyframes/${encodeURIComponent(s.filename)}" download="${escapeHtml(s.download_name)}">⬇ 下載此圖 (${escapeHtml(s.download_name)})</a>
+                <button class="btn btn-done ${isDone ? "is-done" : ""}" data-toggle="${s.shot_id}">${isDone ? "✓ 已完成" : "○ 標記已完成"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateProgress();
+    }
+
+    gridEl.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const id = copyBtn.getAttribute("data-id");
+        const mode = copyBtn.getAttribute("data-copy");
+        const shot = SHOTS.find((s) => s.shot_id === id);
+        if (shot) {
+          if (mode === "en") copyText(shot.veo_prompt_en, `${shot.shot_id} 英文 Prompt`);
+          else copyText(shot.veo_prompt_zh, `${shot.shot_id} 中文 Prompt`);
+        }
+        return;
+      }
+
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const id = toggleBtn.getAttribute("data-toggle");
+        if (doneSet.has(id)) doneSet.delete(id);
+        else doneSet.add(id);
+        saveDone();
+        render();
+      }
+    });
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".tab");
+      if (!tab) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeFilter = tab.getAttribute("data-filter");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
